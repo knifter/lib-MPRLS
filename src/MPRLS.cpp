@@ -21,7 +21,8 @@ bool MPRLS::begin()
 /**************************************************************************/
 uint8_t MPRLS::readStatus(void) 
 {
-	read(&_status, 1);
+	if(!read(&_status, 1))
+		_status = 0xFF;		// all bits set: not POWERED-only for begin(), BUSY for readData() (times out)
 	return _status;
 };
 
@@ -75,7 +76,8 @@ bool MPRLS::readData()
 
 	// Read status byte and data
 	uint8_t buf[7];	
-	read(buf, 7);
+	if(!read(buf, 7))
+		return false;
 	_status = buf[0];
 
 	_pres_raw = buf[1] << 16 | buf[2] << 8 | buf[3];

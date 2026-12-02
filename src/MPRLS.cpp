@@ -52,11 +52,11 @@ float MPRLS::readPressureHPA()
 
 /**************************************************************************/
 /*!
-    @brief Read 24 bits of measurement data from the device
-    @returns -1 on failure (check status) or 24 bits of raw ADC reading
+    @brief Read measurement data from the device into _pres_raw and _temp_raw members
+    @returns true on success, false otherwise
 */
 /**************************************************************************/
-uint32_t MPRLS::readData() 
+bool MPRLS::readData() 
 {
 	uint8_t buffer[4] = {CMD_MEASURE, 0, 0, 0 };
 
@@ -83,9 +83,9 @@ uint32_t MPRLS::readData()
 
 	// check status byte
 	if(_status & MPRLS_STATUS_MATHSAT) 
-		return 0xFFFFFFFF;
+		return false;
 	if(_status & MPRLS_STATUS_FAILED) 
-		return 0xFFFFFFFF;
+		return false;
 
 	// all good, return data
 	return true;

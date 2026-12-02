@@ -24,7 +24,7 @@ class MPRLS: public TwoWireDevice {
 		uint32_t _temp_raw;
 
   		uint8_t readStatus(void);
-  		uint32_t readData(void);
+  		bool readData(void);
 
     private:
         MPRLS(const MPRLS&);
